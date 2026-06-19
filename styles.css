@@ -7,9 +7,35 @@
   padding: 0;
 }
 
+:root {
+  color-scheme: light;
+  --bg: powderblue;
+  --text: black;
+  --panel: #c8e8f5;
+  --panel-border: darkblue;
+  --panel-accent: #00008b99;
+  --card-bg: #c8e8f5;
+  --button-bg: darkblue;
+  --button-text: white;
+  --section-bg: rgba(255,255,255,0.85);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --panel: #1e293b;
+  --panel-border: #94a3b8;
+  --panel-accent: rgba(148,163,184,0.5);
+  --card-bg: #1e3a8a;
+  --button-bg: #2563eb;
+  --button-text: white;
+  --section-bg: rgba(15,23,42,0.9);
+}
+
 body {
-  background-color: powderblue;
-  color: black;
+  background-color: var(--bg);
+  color: var(--text);
   font-family: Georgia, serif;
   line-height: 1.6;
 }
@@ -73,6 +99,9 @@ section {
  * Mobile-first: stacks elements vertically
  */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background-color: powderblue;
   padding: 1.5rem 2rem;
   border-bottom: 2px solid darkblue;
@@ -81,6 +110,18 @@ header {
   align-items: center;
   text-align: center;
   gap: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transform: translateY(0);
+  will-change: transform;
+}
+
+header.scrolled {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  background-color: rgba(176, 224, 232, 0.98);
+}
+
+header.hidden {
+  transform: translateY(-120%);
 }
 
 header h1 {
@@ -126,7 +167,99 @@ nav a:hover, nav a:focus {
   color: white;
 }
 
-/* * CSS Grid Layout: Sub-genres on the About page
+/* Announcements list */
+.announcements-list {
+  list-style: disc inside;
+  margin-top: 0.8rem;
+  padding-left: 1rem;
+}
+
+.announcements-list li {
+  margin-bottom: 0.5rem;
+  background: rgba(255,255,255,0.03);
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+}
+
+button#theme-toggle {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button#theme-toggle:hover,
+button#theme-toggle:focus {
+  transform: translateY(-1px);
+  outline: 3px solid #f8fafc;
+}
+
+.accordion {
+  border: 2px solid var(--panel-border);
+  border-radius: 8px;
+  background-color: var(--panel);
+  overflow: hidden;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--panel-border);
+}
+
+.accordion-header {
+  width: 100%;
+  text-align: left;
+  font-weight: bold;
+  background: transparent;
+  border: none;
+  padding: 1rem 1.2rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.accordion-header:hover,
+.accordion-header:focus {
+  background-color: var(--panel-accent);
+}
+
+.accordion-panel {
+  padding: 1rem 1.2rem;
+  display: none;
+  background-color: var(--section-bg);
+}
+
+.accordion-panel.visible {
+  display: block;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  background-color: var(--section-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.filter-bar label {
+  font-weight: bold;
+}
+
+.filter-bar select {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* * CSS Grid Layout: Sub-genres on the About page */
  * Creates a responsive card gallery
  */
 .card-grid {
