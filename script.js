@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-document.addEventListener('keydown', function (event) {
+document.addEventListener('DOMContentLoaded', function () {
     // Accordion content from an array
     var faqAccordion = document.getElementById('faq-accordion');
     if (faqAccordion) {
